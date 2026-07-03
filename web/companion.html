@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Companion</title>
+  <link rel="stylesheet" href="/web/companion.css">
+</head>
+<body>
+  <main class="companion-shell">
+    <div id="status-chip" class="status-chip">
+      <span class="status-dot"></span>
+      <span id="status-text" class="status-text">待命</span>
+    </div>
+
+    <section class="bubble-stack">
+      <section id="speech-bubble" class="speech-bubble">
+        <p id="latest-transcript" class="latest-transcript">等待桌面音频识别结果...</p>
+      </section>
+    </section>
+
+    <section class="character-stage">
+      <div class="character-shadow"></div>
+      <img id="character-image" class="character-image" src="/web/companion-girl.svg" alt="桌面伴侣角色">
+    </section>
+
+    <section class="history-panel" aria-hidden="true">
+      <div class="history-head">
+        <span>Recent</span>
+        <span id="wake-text" class="wake-text">未触发唤醒词</span>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </section>
+  </main>
+
+  <script type="module" src="/web/companion.js"></script>
+</body>
+</html>

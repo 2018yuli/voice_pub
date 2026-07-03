@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Float Window</title>
+  <link rel="stylesheet" href="/web/floating.css">
+</head>
+<body>
+  <main class="float-shell">
+    <aside class="float-avatar-pane">
+      <div class="float-avatar-frame">
+        <img id="float-avatar-image" class="float-avatar-image" src="/web/avatar-anime.svg" alt="角色形象">
+      </div>
+      <div class="float-avatar-meta">
+        <strong>Voice</strong>
+        <span>可替换角色</span>
+      </div>
+    </aside>
+
+    <section class="float-content">
+      <div class="float-status-row">
+        <span class="float-status-dot"></span>
+        <span id="float-status-text" class="float-status-text">等待开始</span>
+      </div>
+
+      <section class="latest-panel">
+        <span class="micro-label">Latest</span>
+        <div id="latest-transcript" class="latest-transcript">等待识别结果...</div>
+      </section>
+
+      <section class="history-panel">
+        <div class="history-head">
+          <span class="micro-label">History</span>
+          <span id="float-history-count" class="history-count">0 条</span>
+        </div>
+        <div id="float-transcript-list" class="float-transcript-list">
+          <div class="transcript-empty">识别结果会显示在这里。</div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="/web/floating.js"></script>
+</body>
+</html>

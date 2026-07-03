@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Voice Desktop Assistant</title>
+  <link rel="stylesheet" href="/web/styles.css">
+</head>
+<body>
+  <main class="page-shell">
+    <section class="hero-card">
+      <p class="eyebrow">Voice Desktop Assistant</p>
+      <h1>桌面音频识别</h1>
+      <p class="subtitle">
+        识别结果会同步显示到 PiP 伴侣小窗。桌面采集优先使用 VAD 自动分段；如果 VAD 模型未就绪，会自动退回固定 6 秒分段。
+      </p>
+
+      <div class="status-row">
+        <div class="status-card">
+          <span>ASR</span>
+          <strong id="asr-status">检查中</strong>
+          <small id="asr-status-detail"></small>
+        </div>
+        <div class="status-card">
+          <span>VAD</span>
+          <strong id="vad-status">检查中</strong>
+          <small id="vad-status-detail"></small>
+        </div>
+        <div class="status-card">
+          <span>TTS</span>
+          <strong id="tts-status">检查中</strong>
+          <small id="tts-status-detail"></small>
+        </div>
+        <div class="status-card">
+          <span>Wake</span>
+          <strong id="kws-status">检查中</strong>
+          <small id="kws-status-detail"></small>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Capture</p>
+            <h2>采集控制</h2>
+          </div>
+          <span class="badge" id="capture-state">未采集</span>
+        </div>
+
+        <div class="toolbar">
+          <button id="start-capture" class="button button-primary">开始共享桌面音频</button>
+          <button id="stop-capture" class="button" disabled>停止识别</button>
+          <button id="flush-capture" class="button" disabled>立即识别当前片段</button>
+          <button id="open-float-window" class="button">打开 PiP 伴侣</button>
+          <button id="clear-transcript" class="button button-ghost">清空结果</button>
+        </div>
+
+        <div class="metrics">
+          <div>
+            <span>分段方式</span>
+            <strong id="segment-length">VAD 自动分段</strong>
+          </div>
+          <div>
+            <span>当前片段</span>
+            <strong id="capture-seconds">0.0 秒</strong>
+          </div>
+          <div>
+            <span>已识别片段</span>
+            <strong id="segment-count">0</strong>
+          </div>
+        </div>
+
+        <p class="hint">
+          建议使用 Chrome / Edge。点击开始后，在系统共享弹窗里勾选“共享音频”或 “Share audio”。
+        </p>
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Avatar</p>
+            <h2>角色形象</h2>
+          </div>
+        </div>
+
+        <div class="avatar-config">
+          <img id="avatar-preview" class="avatar-preview" src="/web/avatar-anime.svg" alt="角色形象">
+          <div class="avatar-meta">
+            <p>左侧角色会同步显示在 PiP 伴侣小窗里。你可以替换成任意本地图像。</p>
+            <div class="toolbar">
+              <label class="button button-primary button-file">
+                替换角色
+                <input id="avatar-upload" type="file" accept="image/*" hidden>
+              </label>
+              <button id="reset-avatar" class="button">恢复默认</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel-card panel-wide">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Transcript</p>
+            <h2>识别预览</h2>
+          </div>
+        </div>
+
+        <section class="latest-card">
+          <span class="speech-label">最新识别</span>
+          <div id="latest-transcript" class="latest-transcript">等待识别结果...</div>
+        </section>
+
+        <div id="transcript-list" class="transcript-list">
+          <div class="transcript-empty">识别结果会显示在这里。</div>
+        </div>
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">TTS Test</p>
+            <h2>TTS 测试</h2>
+          </div>
+        </div>
+        <textarea id="tts-text" class="input textarea" placeholder="输入一段测试文本，例如：设备运行正常，开始播报。">设备运行正常，开始播报。</textarea>
+        <div class="toolbar">
+          <button id="run-tts" class="button button-primary">合成并播放</button>
+        </div>
+        <audio id="tts-audio" class="audio" controls></audio>
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Wake Test</p>
+            <h2>唤醒词测试</h2>
+          </div>
+        </div>
+        <input id="wake-file" class="input" type="file" accept="audio/*">
+        <div class="toolbar">
+          <button id="run-kws-file" class="button button-primary">检测上传音频</button>
+          <button id="run-kws-last" class="button">检测最近片段</button>
+        </div>
+        <div id="kws-result" class="result-box">等待测试</div>
+      </article>
+
+      <article class="panel-card panel-wide">
+        <div class="panel-head">
+          <div>
+            <p class="panel-kicker">Log</p>
+            <h2>运行日志</h2>
+          </div>
+        </div>
+        <pre id="event-log" class="log"></pre>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="/web/app.js"></script>
+</body>
+</html>

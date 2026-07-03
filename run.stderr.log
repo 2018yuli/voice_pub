@@ -1,0 +1,5 @@
+2026/07/02 17:10:01 voice app listening on http://127.0.0.1:18080
+2026/07/02 17:10:12 GET /api/healthz 0s
+2026/07/02 17:10:13 GET /api/voice/asr/status 1.12s
+2026/07/02 17:10:14 GET /api/voice/tts/status 0s
+2026/07/02 17:10:14 GET /api/voice/kws/status 0s

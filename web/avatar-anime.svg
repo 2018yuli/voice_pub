@@ -1,0 +1,30 @@
+<svg width="640" height="800" viewBox="0 0 640 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="800" rx="88" fill="url(#bg)"/>
+  <ellipse cx="320" cy="747" rx="180" ry="22" fill="#D98E78" fill-opacity="0.24"/>
+  <path d="M127 682C127 560.498 225.498 462 347 462H365C469.382 462 554 546.618 554 651V706H127V682Z" fill="#F3F0ED"/>
+  <path d="M166 704C166 602.38 248.38 520 350 520H355C444.47 520 517 592.53 517 682V706H166V704Z" fill="#D26641"/>
+  <path d="M196 292C196 222.412 252.412 166 322 166H329C393.617 166 446 218.383 446 283V376H196V292Z" fill="#FFE6D1"/>
+  <path d="M176 269C176 177.91 249.91 104 341 104H376C462.709 104 533 174.291 533 261V291H176V269Z" fill="#2D2027"/>
+  <path d="M202 217C232.086 151.105 298.035 109 373 109H408C454.651 109 497.849 135.055 519.61 176.484L533 202H229L202 217Z" fill="#3A2931"/>
+  <path d="M170 304C170 214.53 242.53 142 332 142H369C445.216 142 507 203.784 507 280V318H170V304Z" fill="#423039"/>
+  <circle cx="271" cy="305" r="18" fill="#392A32"/>
+  <circle cx="378" cy="305" r="18" fill="#392A32"/>
+  <circle cx="264" cy="299" r="6" fill="#fff"/>
+  <circle cx="371" cy="299" r="6" fill="#fff"/>
+  <path d="M288 378C312.667 397.333 348.333 397.333 372 378" stroke="#B85B42" stroke-width="14" stroke-linecap="round"/>
+  <path d="M251 259C271 244.333 290.333 242 309 252" stroke="#2D2027" stroke-width="10" stroke-linecap="round"/>
+  <path d="M342 252C361.333 242.667 381.333 245 402 259" stroke="#2D2027" stroke-width="10" stroke-linecap="round"/>
+  <path d="M291 355C307 364.333 329.333 364 346 354" stroke="#D98B76" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="225" cy="334" r="20" fill="#F7C1B3" fill-opacity="0.72"/>
+  <circle cx="418" cy="334" r="20" fill="#F7C1B3" fill-opacity="0.72"/>
+  <path d="M247 523L320 584L392 523" stroke="#F6DCD0" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M259 706C259 660.161 296.161 623 342 623V623C387.839 623 425 660.161 425 706H259Z" fill="#E8B298"/>
+  <circle cx="132" cy="162" r="42" fill="white" fill-opacity="0.16"/>
+  <circle cx="522" cy="504" r="54" fill="white" fill-opacity="0.12"/>
+  <defs>
+    <linearGradient id="bg" x1="320" y1="0" x2="320" y2="800" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD2C0"/>
+      <stop offset="1" stop-color="#EA8767"/>
+    </linearGradient>
+  </defs>
+</svg>

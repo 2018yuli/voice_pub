@@ -1,0 +1,9 @@
+/models/csukuangfj/
+/models/vad/
+/models/sherpa-onnx-kws-zipformer-wenetspeech-3.3M-2024-01-01-mobile/
+/models/vits-melo-tts-zh_en/
+/models/runtime/
+/dist/
+/voice
+/voice.exe
+/.runtime/
