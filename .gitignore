@@ -7,3 +7,8 @@
 /voice
 /voice.exe
 /.runtime/
+/.venv/
+/.docker-build/
+.runtime-get-pip.py
+__pycache__/
+*.pyc

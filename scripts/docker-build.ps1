@@ -1,6 +1,7 @@
 param(
   [string]$ImageTag = "voice:latest",
   [string]$ContextRoot = (Join-Path $PSScriptRoot "..\.docker-build"),
+  [string]$PipIndexUrl = "https://mirrors.aliyun.com/pypi/simple/",
   [switch]$NoCache,
   [switch]$KeepContext
 )
@@ -31,32 +32,30 @@ function Invoke-RobocopyMirror {
 }
 
 $projectRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$workspaceRoot = Split-Path -Parent $projectRoot
 $voiceContext = Join-Path $ContextRoot "voice"
-$ruleContext = Join-Path $ContextRoot "rule"
 
 Remove-Item -LiteralPath $ContextRoot -Recurse -Force -ErrorAction SilentlyContinue
-New-Item -ItemType Directory -Force -Path $voiceContext, $ruleContext | Out-Null
+New-Item -ItemType Directory -Force -Path $voiceContext | Out-Null
 
 Invoke-RobocopyMirror -Source $projectRoot -Destination $voiceContext -ExcludeDirs @(
+  ".venv",
   ".runtime",
   ".docker-build",
   "dist",
-  ".idea"
+  ".idea",
+  "__pycache__"
 )
-Invoke-RobocopyMirror -Source (Join-Path $workspaceRoot "rule\rulego-components-voice") -Destination (Join-Path $ruleContext "rulego-components-voice")
-Invoke-RobocopyMirror -Source (Join-Path $workspaceRoot "rule\rulego") -Destination (Join-Path $ruleContext "rulego")
-Invoke-RobocopyMirror -Source (Join-Path $workspaceRoot "rule\rulego-components-sy") -Destination (Join-Path $ruleContext "rulego-components-sy")
 
 $dockerArgs = @(
   "build",
   "-f", (Join-Path $voiceContext "Dockerfile"),
-  "-t", $ImageTag
+  "--build-arg", "PIP_INDEX_URL=$PipIndexUrl",
+  "-t", $ImageTag,
+  $voiceContext
 )
 if ($NoCache) {
   $dockerArgs += "--no-cache"
 }
-$dockerArgs += $ContextRoot
 
 & docker @dockerArgs
 if ($LASTEXITCODE -ne 0) {
